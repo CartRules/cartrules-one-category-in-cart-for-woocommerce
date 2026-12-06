@@ -3,7 +3,7 @@
  * Plugin Name:          CartRules One Category in Cart for WooCommerce
  * Plugin URI:           https://cartrules.com/product/cartrules-one-category-in-cart-for-woocommerce/
  * Description:          Restrict the WooCommerce cart to products from a single product category at a time.
- * Version:              1.0.7
+ * Version:              1.1.0
  * Requires at least:    6.5
  * Requires PHP:         7.4
  * Requires Plugins:     woocommerce
@@ -47,6 +47,9 @@ function cartrules_ocic_init() {
 	new CartRules_OCIC_Cart_Restriction();
 
 	require_once CARTRULES_OCIC_PLUGIN_DIR . 'includes/cartrules-ocic-settings.php';
+
+	require_once CARTRULES_OCIC_PLUGIN_DIR . 'includes/class-cartrules-pro-suggestions.php';
+	CartRules_Pro_Suggestions::init( 'ocic', CARTRULES_OCIC_PLUGIN_FILE );
 
 	add_filter( 'woocommerce_get_settings_pages', 'cartrules_ocic_register_settings_tab' );
 }
